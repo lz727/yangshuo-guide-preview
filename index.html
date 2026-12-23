@@ -7,11 +7,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d28'/%3E%3Cpath d='M10 46l14-20 10 12 8-10 12 18z' fill='%2367b98a'/%3E%3Ccircle cx='44' cy='18' r='6' fill='%23e2b567'/%3E%3C/svg%3E">
 <style>
   :root{
-    --site-bg:#f2f4f1;--site-fg:#1f2a24;--site-accent:#1b6b45;--site-on-accent:#ffffff;
-    --site-surface:#ffffff;--site-muted:#6b7a70;--site-border:#dde5df;
+    --site-bg:#f2f4f1;--site-fg:#22302a;--site-accent:#1b6b45;--site-on-accent:#ffffff;
+    --site-surface:#ffffff;--site-muted:#6d7a71;--site-border:#dde5df;
     --site-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
     --site-radius:12px;--site-space:1;--site-type:1;--site-motion:1;
-    --green:var(--site-accent);--green-dark:#0f3d28;--green-soft:#e8f1ea;--gold:#c08a3e;
+    --green:var(--site-accent);--green-dark:#123c28;--green-soft:#e8f1ea;--gold:#b0823e;
     --ink:var(--site-fg);--muted:var(--site-muted);--line:var(--site-border);--bg:var(--site-bg);
   }
   *{box-sizing:border-box;}
@@ -20,164 +20,141 @@
   body.mv-lock{overflow:hidden;}
   .layout{display:flex;min-height:100vh;}
 
-  /* ---------- Sidebar: carved jade book-spine ---------- */
-  .sidebar{width:308px;flex:0 0 308px;color:#e8f1ea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:30;
-    background:
-      radial-gradient(120% 55% at 8% 0%,rgba(96,190,140,.28) 0%,rgba(96,190,140,0) 58%),
-      linear-gradient(180deg,#19543a 0%,#12442e 30%,#0c3523 68%,#082719 100%);
-    box-shadow:14px 0 34px rgba(6,26,17,.30),5px 0 12px rgba(6,26,17,.20),
-      inset -1px 0 0 rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.16);}
-  .sidebar::before{content:"";position:absolute;top:0;right:0;bottom:0;width:12px;pointer-events:none;
-    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.10) 38%,rgba(255,255,255,.04) 55%,rgba(0,0,0,.30) 100%);}
+  /* ---------- Sidebar: ink-green spine, quiet emboss ---------- */
+  .sidebar{width:308px;flex:0 0 308px;color:#dfeae3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:30;
+    background:linear-gradient(180deg,#17472f 0%,#123c28 40%,#0e3222 100%);
+    box-shadow:1px 0 0 rgba(255,255,255,.07),10px 0 28px rgba(10,30,20,.14);}
   .sidebar::after{content:"";position:absolute;top:0;left:0;bottom:0;width:1px;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 30%,rgba(255,255,255,0));}
+    background:rgba(255,255,255,.12);}
   .brand{position:relative;z-index:1;padding:20px 22px 16px;border-bottom:1px solid rgba(255,255,255,.10);
-    display:flex;gap:14px;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.22);}
-  .brand img{width:48px;height:auto;border-radius:4px;border-left:2px solid rgba(255,255,255,.28);
-    transform:perspective(520px) rotateY(-14deg) rotateZ(-1.5deg);
-    box-shadow:7px 9px 18px rgba(0,0,0,.45),-1px 0 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.2);
-    transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s ease;}
-  .brand:hover img{transform:perspective(520px) rotateY(-6deg) rotateZ(-.5deg) translateY(-1px);
-    box-shadow:5px 11px 22px rgba(0,0,0,.45),-1px 0 0 rgba(255,255,255,.22);}
-  .brand .kicker{font-size:10px;letter-spacing:.2em;color:#9fc7ab;text-shadow:0 1px 0 rgba(0,0,0,.35);}
-  .brand h1{font-size:15.5px;line-height:1.3;margin:2px 0 2px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.4);}
-  .brand p{margin:0;font-size:11px;color:#a9c9b4;}
+    display:flex;gap:14px;align-items:center;}
+  .brand img{width:48px;height:auto;border-radius:4px;border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 4px 10px rgba(0,0,0,.28);}
+  .brand .kicker{font-size:10.5px;letter-spacing:.03em;color:#9dbfa9;font-weight:500;}
+  .brand h1{font-size:15.5px;line-height:1.3;margin:2px 0;font-weight:500;color:#fff;}
+  .brand p{margin:0;font-size:11px;color:#8fb29d;}
   .nav{position:relative;z-index:1;flex:1;overflow-y:auto;padding:8px 10px 18px;perspective:900px;perspective-origin:30% 40%;}
   .nav::-webkit-scrollbar{width:6px;}
-  .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px;}
-  .nav-label{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.2em;color:#8fb29d;margin:15px 12px 7px;text-transform:uppercase;
-    text-shadow:0 1px 0 rgba(0,0,0,.4);}
-  .nav-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.20),rgba(255,255,255,.02));}
+  .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:3px;}
+  .nav-label{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.03em;color:#8fb29d;margin:16px 12px 8px;font-weight:500;}
+  .nav-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12);}
   .nav-label:first-child{margin-top:8px;}
 
-  .nav-item{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:baseline;gap:9px;width:100%;
-    padding:9px 12px;margin:4px 0;border:0;border-radius:11px;
-    background:linear-gradient(180deg,rgba(255,255,255,.145) 0%,rgba(255,255,255,.06) 46%,rgba(0,0,0,.14) 100%);
-    color:#dcebe0;text-align:left;font-size:13.5px;cursor:pointer;font-family:inherit;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.045),
-      0 2px 0 rgba(3,20,11,.85),0 4px 7px rgba(0,0,0,.34),0 9px 16px rgba(0,0,0,.20);
-    text-shadow:0 1px 1px rgba(0,0,0,.45);
-    transition:transform calc(.22s * var(--site-motion)) cubic-bezier(.2,.85,.25,1),
-      box-shadow calc(.22s * var(--site-motion)) ease,background calc(.22s * var(--site-motion)) ease,
-      color calc(.16s * var(--site-motion)) ease,text-shadow calc(.16s * var(--site-motion)) ease;}
+  .nav-item{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:baseline;gap:8px;width:100%;
+    padding:8px 12px;margin:4px 0;border:1px solid rgba(255,255,255,.09);border-radius:10px;
+    background:rgba(255,255,255,.07);
+    color:#d5e4da;text-align:left;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:400;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+    transition:transform calc(.16s * var(--site-motion)) cubic-bezier(.22,1,.36,1),
+      background calc(.16s * var(--site-motion)) ease,border-color calc(.16s * var(--site-motion)) ease,
+      color calc(.16s * var(--site-motion)) ease;}
   .nav-item > *{position:relative;z-index:1;}
-  .nav-item:hover{color:#fff;
-    background:linear-gradient(180deg,rgba(255,255,255,.21) 0%,rgba(255,255,255,.09) 46%,rgba(0,0,0,.10) 100%);
-    transform:translateY(-2px) translateZ(10px) scale(1.014);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07),
-      0 3px 0 rgba(3,20,11,.85),0 8px 12px rgba(0,0,0,.36),0 15px 24px rgba(0,0,0,.24);}
-  .nav-item.active{background:linear-gradient(180deg,#ffffff 0%,#f3faf4 52%,#dceee3 100%);
-    color:#0c3523;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.9);
-    transform:translateY(-2px) translateZ(16px) scale(1.016);
-    box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 rgba(15,61,40,.16),inset 0 0 0 1px rgba(255,255,255,.6),
-      0 3px 0 #9cbfab,0 5px 0 rgba(5,28,17,.58),0 12px 20px rgba(0,0,0,.38),0 20px 30px rgba(0,0,0,.18);}
-  .nav-item.active::after{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:0 4px 4px 0;z-index:2;
-    background:linear-gradient(180deg,#e6b96b,#b07a2c);box-shadow:0 0 8px rgba(230,185,107,.55);}
-  .nav-item.active:hover{transform:translateY(-3px) translateZ(20px) scale(1.02);
-    box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 rgba(15,61,40,.16),inset 0 0 0 1px rgba(255,255,255,.6),
-      0 4px 0 #9cbfab,0 7px 0 rgba(5,28,17,.58),0 15px 24px rgba(0,0,0,.4),0 24px 34px rgba(0,0,0,.2);}
-  .nav-item .n{font-size:10.5px;font-weight:600;color:#8fb39a;min-width:20px;letter-spacing:.02em;}
-  .nav-item:hover .n{color:#cfe7d7;}
-  .nav-item.active .n{color:#a8732a;}
+  .nav-item:hover{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.14);
+    transform:translateY(-1px) translateZ(6px);}
+  .nav-item.active{background:#f2f5f1;border-color:rgba(255,255,255,.5);color:#123c28;font-weight:500;
+    transform:translateY(-1px) translateZ(10px);
+    box-shadow:inset 0 1px 0 #ffffff,0 2px 5px rgba(0,0,0,.22);}
+  .nav-item.active::after{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;z-index:2;
+    background:var(--gold);}
+  .nav-item.active:hover{transform:translateY(-2px) translateZ(12px);
+    box-shadow:inset 0 1px 0 #ffffff,0 3px 8px rgba(0,0,0,.24);}
+  .nav-item .n{font-size:10.5px;font-weight:500;color:#7fa089;min-width:20px;letter-spacing:.02em;}
+  .nav-item:hover .n{color:#bcd8c6;}
+  .nav-item.active .n{color:#3c6b52;}
   .nav-item .t{flex:1;line-height:1.35;}
-  .nav-item .p{font-size:10px;color:#7fa089;white-space:nowrap;font-weight:400;}
+  .nav-item .p{font-size:10px;color:#7fa089;white-space:nowrap;font-weight:400;font-variant-numeric:tabular-nums;}
   .nav-item:hover .p{color:#bcd8c6;}
   .nav-item.active .p{color:#6f8578;}
   .nav-item.hidden,.subs.hidden{display:none;}
 
-  .subs{display:none;margin:2px 0 9px 24px;padding-left:10px;border-left:1px solid rgba(255,255,255,.16);
-    box-shadow:inset 1px 0 0 rgba(0,0,0,.25);}
-  .sub{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:0;background:none;color:#a9c9b4;
+  .subs{display:none;margin:2px 0 9px 24px;padding-left:10px;border-left:1px solid rgba(255,255,255,.14);}
+  .sub{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:0;background:none;color:#a4c3af;
     font-size:11.6px;padding:5px 10px;margin:1px 0;border-radius:7px;cursor:pointer;font-family:inherit;
-    transition:background calc(.18s * var(--site-motion)) ease,color calc(.18s * var(--site-motion)) ease,
-      transform calc(.18s * var(--site-motion)) ease,box-shadow calc(.18s * var(--site-motion)) ease;}
-  .sub:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px);}
-  .sub.active{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.10));color:#fff;font-weight:600;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 2px 5px rgba(0,0,0,.28);}
-  .sub.active::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:2px;border-radius:2px;background:var(--gold);}
+    transition:background calc(.15s * var(--site-motion)) ease,color calc(.15s * var(--site-motion)) ease,
+      transform calc(.15s * var(--site-motion)) ease;}
+  .sub:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(2px);}
+  .sub.active{background:rgba(255,255,255,.15);color:#fff;font-weight:500;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+  .sub.active::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(255,255,255,.5);}
 
   .side-foot{position:relative;z-index:1;padding:12px 22px 16px;border-top:1px solid rgba(255,255,255,.09);
-    font-size:10.5px;color:#86a790;background:rgba(0,0,0,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);}
+    font-size:10.5px;color:#7fa089;background:rgba(0,0,0,.10);}
 
   /* ---------- Click feedback: press, ripple, pop ---------- */
-  @keyframes rippleOut{from{transform:scale(0);opacity:.85;}to{transform:scale(1);opacity:0;}}
+  @keyframes rippleOut{from{transform:scale(0);opacity:.7;}to{transform:scale(1);opacity:0;}}
   .nav-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:0;transform:scale(1);
     animation:rippleOut calc(.62s * var(--site-motion)) ease-out forwards;}
-  .ripple-dark{background:radial-gradient(circle,rgba(20,90,60,.42) 0%,rgba(20,90,60,.18) 48%,rgba(20,90,60,0) 72%);}
-  .ripple-light{background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.18) 48%,rgba(255,255,255,0) 72%);}
-  .nav-item.pressing,.home-card.pressing{transform:translateY(2px) translateZ(0) scale(.972)!important;transition-duration:.06s!important;}
-  .nav-item.pressing{box-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12),0 0 0 rgba(0,0,0,.3)!important;}
-  .home-card.pressing{box-shadow:inset 0 2px 6px rgba(20,60,40,.16),0 1px 2px rgba(20,60,40,.08)!important;}
+  .ripple-dark{background:radial-gradient(circle,rgba(20,90,60,.34) 0%,rgba(20,90,60,.14) 48%,rgba(20,90,60,0) 72%);}
+  .ripple-light{background:radial-gradient(circle,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 48%,rgba(255,255,255,0) 72%);}
+  .nav-item.pressing,.home-card.pressing{transform:translateY(1px) translateZ(0) scale(.985)!important;transition-duration:.06s!important;}
+  .nav-item.pressing{background:rgba(0,0,0,.16);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)!important;}
+  .home-card.pressing{box-shadow:inset 0 2px 5px rgba(20,60,40,.10),0 1px 2px rgba(20,60,40,.06)!important;}
   .sub.pressing{transform:translateY(1px) scale(.985)!important;transition-duration:.06s!important;
-    background:rgba(255,255,255,.16);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)!important;}
-  @keyframes keyPop{0%{transform:translateY(1px) translateZ(6px) scale(.955);}
-    55%{transform:translateY(-4px) translateZ(22px) scale(1.04);}
-    100%{transform:translateY(-2px) translateZ(16px) scale(1.016);}}
-  .nav-item.pop{animation:keyPop calc(.44s * var(--site-motion)) cubic-bezier(.2,.8,.25,1) both;}
+    background:rgba(255,255,255,.16);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)!important;}
+  @keyframes keyPop{0%{transform:translateY(1px) translateZ(4px) scale(.97);}
+    55%{transform:translateY(-3px) translateZ(14px) scale(1.02);}
+    100%{transform:translateY(-1px) translateZ(10px) scale(1);}}
+  .nav-item.pop{animation:keyPop calc(.4s * var(--site-motion)) cubic-bezier(.22,1,.36,1) both;}
 
   /* ---------- Main content ---------- */
   .main{flex:1;min-width:0;}
   .topbar{display:none;align-items:center;gap:10px;padding:12px 16px;color:#fff;position:sticky;top:0;z-index:20;
-    background:linear-gradient(180deg,#17513a,#0f3b27);
-    box-shadow:0 6px 16px rgba(6,26,17,.28),inset 0 1px 0 rgba(255,255,255,.14);}
-  .topbar button{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:0;color:#fff;font-size:13px;
-    padding:8px 13px;border-radius:9px;cursor:pointer;font-family:inherit;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.25);
-    transition:transform .14s ease,box-shadow .14s ease;}
-  .topbar button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.35);}
-  .topbar .tt{font-size:14px;font-weight:600;}
+    background:#123c28;border-bottom:1px solid rgba(255,255,255,.10);}
+  .topbar button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;
+    padding:8px 13px;border-radius:8px;cursor:pointer;font-family:inherit;
+    transition:background .15s ease,transform .12s ease;}
+  .topbar button:hover{background:rgba(255,255,255,.16);}
+  .topbar button:active{transform:translateY(1px);}
+  .topbar .tt{font-size:14px;font-weight:500;}
   .content{max-width:940px;margin:0 auto;padding:calc(36px * var(--site-space)) calc(30px * var(--site-space)) calc(90px * var(--site-space));}
 
   .chapter{display:none;}
   .chapter.visible{display:block;animation:fade calc(.2s * var(--site-motion)) ease;}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  .chap-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;}
-  .chap-head .row{display:flex;align-items:center;gap:12px;}
-  .chap-no{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--site-on-accent);background:var(--green);
-    padding:3px 10px;border-radius:99px;}
+  .chap-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px;}
+  .chap-head .row{display:flex;align-items:center;gap:10px;}
+  .chap-no{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--site-on-accent);background:var(--green);
+    padding:3px 10px;border-radius:6px;font-variant-numeric:tabular-nums;}
   .chap-pages{font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:2px 10px;
-    border-radius:99px;background:var(--site-surface);}
-  .chap-head h2{font-size:calc(28px * var(--site-type));margin:12px 0 2px;color:var(--green-dark);letter-spacing:.01em;}
-  .chap-head .en{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+    border-radius:6px;background:var(--site-surface);font-variant-numeric:tabular-nums;}
+  .chap-head h2{font-size:calc(28px * var(--site-type));margin:12px 0 2px;color:var(--green-dark);letter-spacing:0;font-weight:500;}
+  .chap-head .en{font-size:12px;color:var(--muted);letter-spacing:.01em;}
 
-  .home-hero{background:linear-gradient(135deg,#0f3d28,#1b6b45 65%,#2a7d54);color:#fff;
-    border-radius:calc(var(--site-radius) + 6px);padding:32px 34px;margin-bottom:26px;display:flex;gap:28px;align-items:center;
-    position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(12,50,32,.22);}
-  .home-hero::after{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;
-    border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);}
+  .home-hero{background:#1b4d35;color:#fff;
+    border-radius:calc(var(--site-radius) + 6px);padding:32px;margin-bottom:24px;display:flex;gap:28px;align-items:center;
+    position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(12,50,32,.14);}
   .home-hero .txt{flex:1;min-width:0;position:relative;z-index:1;}
-  .home-hero .kicker{font-size:10.5px;letter-spacing:.26em;color:#a9cfb6;}
-  .home-hero h2{font-size:30px;margin:10px 0 8px;line-height:1.25;}
-  .home-hero p{margin:0;color:#d6e7db;font-size:14px;max-width:520px;}
-  .home-hero .meta{margin-top:16px;font-size:12px;color:#bfdcc8;letter-spacing:.04em;}
-  .home-hero .cover{width:150px;flex:0 0 150px;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.35);
+  .home-hero .kicker{font-size:11px;letter-spacing:.03em;color:#a9c9b4;font-weight:500;}
+  .home-hero h2{font-size:30px;margin:10px 0 8px;line-height:1.25;font-weight:500;}
+  .home-hero p{margin:0;color:#d2e2d8;font-size:14px;max-width:520px;}
+  .home-hero .meta{margin-top:16px;font-size:12px;color:#a9c9b4;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+  .home-hero .cover{width:150px;flex:0 0 150px;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.28);
     position:relative;z-index:1;}
 
   .home-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px;}
-  .home-title h3{margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
-  .home-title span{font-size:11px;color:#9aaaa0;}
+  .home-title h3{margin:0;font-size:13px;letter-spacing:.02em;color:var(--muted);font-weight:500;}
+  .home-title span{font-size:11px;color:#8a968e;font-variant-numeric:tabular-nums;}
   .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .home-card{position:relative;overflow:hidden;isolation:isolate;display:flex;gap:14px;align-items:center;background:var(--site-surface);
-    border:1px solid var(--line);border-radius:var(--site-radius);padding:12px;cursor:pointer;text-align:left;font-family:inherit;
-    transition:transform calc(.18s * var(--site-motion)) ease,box-shadow calc(.18s * var(--site-motion)) ease,
-      border-color calc(.18s * var(--site-motion)) ease;}
+  .home-card{position:relative;overflow:hidden;isolation:isolate;display:flex;gap:12px;align-items:center;background:var(--site-surface);
+    border:1px solid var(--line);border-radius:var(--site-radius);padding:16px;cursor:pointer;text-align:left;font-family:inherit;
+    transition:transform calc(.16s * var(--site-motion)) ease,box-shadow calc(.16s * var(--site-motion)) ease,
+      border-color calc(.16s * var(--site-motion)) ease;}
   .home-card > *{position:relative;z-index:1;}
-  .home-card:hover{box-shadow:0 10px 24px rgba(20,60,40,.11);transform:translateY(-2px);border-color:#c4d9c9;}
+  .home-card:hover{box-shadow:0 6px 16px rgba(20,60,40,.10);transform:translateY(-1px);border-color:#c4d9c9;}
   .home-card img{width:84px;flex:0 0 84px;aspect-ratio:1273/1920;object-fit:cover;object-position:top;
-    border-radius:calc(var(--site-radius) - 5px);border:1px solid #e8eeea;transition:transform .3s ease;}
-  .home-card:hover img{transform:scale(1.04) rotate(-1deg);}
+    border-radius:calc(var(--site-radius) - 6px);border:1px solid var(--line);}
   .home-card .hc-txt{min-width:0;}
-  .home-card .no{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.1em;}
-  .home-card h4{margin:2px 0 3px;font-size:15px;line-height:1.3;color:var(--green-dark);}
-  .home-card .pg{font-size:11px;color:#93a398;}
+  .home-card .no{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+  .home-card h4{margin:2px 0 3px;font-size:15px;line-height:1.3;color:var(--green-dark);font-weight:500;}
+  .home-card .pg{font-size:11px;color:#7c8a81;font-variant-numeric:tabular-nums;}
 
-  .pages{display:flex;flex-direction:column;gap:22px;}
+  .pages{display:flex;flex-direction:column;gap:20px;}
   .page{margin:0;background:var(--site-surface);border:1px solid var(--line);border-radius:calc(var(--site-radius) * .85);overflow:hidden;scroll-margin-top:70px;
-    box-shadow:0 4px 14px rgba(20,50,35,.06);}
+    box-shadow:0 2px 10px rgba(20,50,35,.05);}
   .page-img{position:relative;display:block;line-height:0;}
   .page img{display:block;width:100%;height:auto;cursor:zoom-in;}
-  .page figcaption{padding:7px 12px;font-size:10.5px;color:#93a398;letter-spacing:.06em;
-    border-top:1px solid #eef3ef;background:#fbfcfb;}
+  .page figcaption{padding:7px 12px;font-size:10.5px;color:#7c8a81;letter-spacing:.02em;
+    border-top:1px solid var(--line);background:#fafbf9;font-variant-numeric:tabular-nums;}
 
   /* ---------- Living photos (scenery & portraits) ---------- */
   .live-frame{position:absolute;overflow:hidden;pointer-events:none;z-index:1;}
@@ -202,71 +179,66 @@
   @keyframes liveKBS4{0%{transform:scale(1.006) translate3d(0,-.07%,0)}50%{transform:scale(1.023) translate3d(-.07%,.06%,0)}100%{transform:scale(1.009) translate3d(.07%,.07%,0)}}
 
   /* ---------- Map Guide: HD maps + full-screen viewer ---------- */
-  .map-tip{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,#ffffff,#f3f9f4);border:1px solid #d3e4d8;
-    border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 20px;font-size:12.5px;color:#3c5145;
-    box-shadow:0 2px 8px rgba(20,60,40,.05);}
-  .map-tip strong{color:var(--green-dark);}
-  .map-page{cursor:zoom-in;border-color:#c9dccf;box-shadow:0 6px 20px rgba(15,61,40,.12);}
+  .map-tip{display:flex;gap:10px;align-items:flex-start;background:var(--site-surface);border:1px solid var(--line);
+    border-radius:10px;padding:12px 16px;margin:0 0 20px;font-size:12.5px;color:#3c5145;}
+  .map-tip strong{color:var(--green-dark);font-weight:500;}
+  .map-page{cursor:zoom-in;border-color:#c9dccf;}
   .map-page .page-img{background:#0a2417;}
   .map-page figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  .map-badge{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:99px;font-size:11px;line-height:1.4;
-    font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(9,38,24,.80);border:1px solid rgba(255,255,255,.24);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;}
-  .map-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfe1d5;background:linear-gradient(180deg,#ffffff,#edf5ef);
-    color:#0f3d28;font-weight:600;font-size:11px;letter-spacing:.03em;padding:5px 12px;border-radius:99px;cursor:pointer;font-family:inherit;
-    box-shadow:0 1px 2px rgba(15,61,40,.12);transition:background .16s ease,transform .16s ease,box-shadow .16s ease;}
-  .map-btn:hover{background:linear-gradient(180deg,#ffffff,#dcefe2);transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,61,40,.18);}
-  .map-btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgba(15,61,40,.12);}
+  .map-badge{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:6px;font-size:11px;line-height:1.4;
+    font-weight:500;letter-spacing:.02em;color:#fff;background:rgba(9,38,24,.78);border:1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;}
+  .map-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--site-surface);
+    color:var(--green-dark);font-weight:500;font-size:11px;letter-spacing:.02em;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;
+    transition:background .15s ease,border-color .15s ease;}
+  .map-btn:hover{background:var(--green-soft);border-color:#c4d9c9;}
+  .map-btn:active{transform:translateY(1px);}
 
-  .map-viewer{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;color:#eef6f0;
-    background:radial-gradient(120% 85% at 50% 0%,#154634 0%,#0b2b1c 55%,#05140c 100%);
+  .map-viewer{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;color:#e5eee8;
+    background:#0c2b1d;
     animation:fade calc(.2s * var(--site-motion)) ease;}
   .map-viewer.open{display:flex;}
   .mv-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;flex:0 0 auto;
-    background:rgba(255,255,255,.055);border-bottom:1px solid rgba(255,255,255,.11);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
-  .mv-title{flex:1;min-width:0;font-size:13.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .mv-title small{display:block;font-weight:500;font-size:9.5px;color:#9fc3ad;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1px;}
+    background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.10);}
+  .mv-title{flex:1;min-width:0;font-size:13.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mv-title small{display:block;font-weight:500;font-size:10px;color:#8fb29d;letter-spacing:.03em;margin-bottom:1px;}
   .mv-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto;}
-  .mv-tools button{appearance:none;-webkit-appearance:none;height:36px;min-width:36px;padding:0 11px;border-radius:9px;
-    border:1px solid rgba(255,255,255,.18);color:#f2faf4;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
-    background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
-    box-shadow:0 2px 0 rgba(0,0,0,.4),0 4px 9px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24);
-    transition:transform .12s ease,box-shadow .12s ease,background .15s ease;}
-  .mv-tools button:hover{background:linear-gradient(180deg,rgba(255,255,255,.27),rgba(255,255,255,.11));}
-  .mv-tools button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);}
+  .mv-tools button{appearance:none;-webkit-appearance:none;height:36px;min-width:36px;padding:0 11px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.16);color:#e5eee8;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
+    background:rgba(255,255,255,.08);
+    transition:transform .12s ease,background .15s ease;}
+  .mv-tools button:hover{background:rgba(255,255,255,.15);}
+  .mv-tools button:active{transform:translateY(1px);}
   .mv-tools button:disabled{opacity:.34;cursor:default;transform:none;}
-  .mv-tools button:focus-visible{outline:2px solid #e2b567;outline-offset:2px;}
-  .mv-zoom{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:66px;padding:0 10px;border-radius:9px;
-    font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#e9f5ee;background:rgba(0,0,0,.28);
-    border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 2px 5px rgba(0,0,0,.35);user-select:none;}
-  .mv-tools .mv-close{background:linear-gradient(180deg,#ecc57a,#b8812f);color:#221503;border-color:rgba(255,255,255,.35);
-    padding:0 12px;}
-  .mv-tools .mv-close:hover{background:linear-gradient(180deg,#f6d38f,#c48d38);}
+  .mv-tools button:focus-visible{outline:2px solid #7fb99a;outline-offset:2px;}
+  .mv-zoom{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:66px;padding:0 10px;border-radius:8px;
+    font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:#cfe0d5;background:rgba(0,0,0,.22);
+    border:1px solid rgba(255,255,255,.10);user-select:none;}
+  .mv-tools .mv-close{padding:0 12px;}
   .mv-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
   .mv-stage.dragging{cursor:grabbing;}
   #mvImg{position:absolute;left:50%;top:50%;max-width:none;max-height:none;transform-origin:center center;
     user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none;visibility:hidden;
-    border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14);}
+    border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);}
   #mvImg.ready{visibility:visible;}
   .mv-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-    color:#b9d6c5;font-size:12.5px;letter-spacing:.05em;padding:20px;text-align:center;}
+    color:#9fc3ad;font-size:12.5px;letter-spacing:.01em;padding:20px;text-align:center;}
   .mv-loading.hidden{display:none;}
-  .mv-spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e2b567;
+  .mv-spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#8fc3a6;
     animation:mvspin .8s linear infinite;}
   @keyframes mvspin{to{transform:rotate(360deg);}}
-  .mv-error{color:#f5cbc2;max-width:360px;line-height:1.5;}
-  .mv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;
-    background:rgba(4,18,11,.72);border:1px solid rgba(255,255,255,.13);color:#cfe4d7;font-size:11px;letter-spacing:.02em;
+  .mv-error{color:#e8b9b0;max-width:360px;line-height:1.5;}
+  .mv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:8px;
+    background:rgba(4,18,11,.72);border:1px solid rgba(255,255,255,.12);color:#c2d6c9;font-size:11px;letter-spacing:.01em;
     white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 
   .chap-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;
     padding-top:18px;border-top:1px solid var(--line);}
-  .chap-foot button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:9px;
-    font-size:13px;color:#33403a;cursor:pointer;font-family:inherit;transition:background .16s ease,transform .16s ease;}
+  .chap-foot button{border:1px solid var(--line);background:var(--site-surface);padding:9px 16px;border-radius:8px;
+    font-size:13px;color:#33403a;cursor:pointer;font-family:inherit;transition:background .15s ease;}
   .chap-foot button:hover{background:var(--green-soft);}
   .chap-foot button:active{transform:translateY(1px);}
-  .chap-foot .mid{font-size:11.5px;color:var(--muted);}
+  .chap-foot .mid{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
 
   .lightbox{position:fixed;inset:0;background:rgba(10,20,15,.92);display:none;z-index:100;
     align-items:flex-start;justify-content:center;overflow:auto;padding:24px;}
@@ -274,12 +246,16 @@
   .lightbox img{max-width:min(96vw,1273px);width:100%;height:auto;border-radius:4px;}
   .lightbox .close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,.14);border:0;
     color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer;}
+  .nav-item:focus-visible,.sub:focus-visible,.home-card:focus-visible,.map-btn:focus-visible,
+  .chap-foot button:focus-visible,.topbar button:focus-visible,.lightbox .close:focus-visible{
+    outline:2px solid #7fb99a;outline-offset:2px;}
+  .nav-item.active:focus-visible{outline-color:var(--gold);}
 
   @media (max-width:980px){.home-grid{grid-template-columns:1fr;}}
   @media (max-width:860px){
     .topbar{display:flex;}
     .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);
-      transition:transform calc(.25s * var(--site-motion));box-shadow:12px 0 44px rgba(0,0,0,.45);}
+      transition:transform calc(.25s * var(--site-motion));box-shadow:12px 0 44px rgba(0,0,0,.35);}
     .sidebar.open{transform:none;}
     .content{padding:24px 14px 70px;}
     .home-hero{flex-direction:column;align-items:flex-start;padding:26px 22px;}
@@ -308,12 +284,12 @@
     <div class="brand">
       <img src="thumbs/t-cover.jpg" alt="Cover">
       <div>
-        <div class="kicker">YANGSHUO · 2026</div>
+        <div class="kicker">Yangshuo · 2026</div>
         <h1>CityLiving Guide</h1>
         <p>88 pages · original layouts</p>
       </div>
     </div>
-    <nav class="nav" id="nav"><div class="nav-label">Start</div><button class="nav-item" data-target="c1"><span class="n">01</span><span class="t">Cover &amp; Contents</span><span class="p">P1–4</span></button><div class="subs"><button class="sub" data-page="p03">Welcome Message · 01</button><button class="sub" data-page="p05">Contents · 03</button></div><button class="nav-item" data-target="c2"><span class="n">02</span><span class="t">Overview</span><span class="p">P5–15</span></button><div class="subs"><button class="sub" data-page="p07">Guilin Map · 05</button><button class="sub" data-page="p09">Yangshuo · 07</button><button class="sub" data-page="p12">Jinbao Township · 10</button><button class="sub" data-page="p13">Gaotian Town · 11</button><button class="sub" data-page="p14">Putao Town · 12</button><button class="sub" data-page="p15">Baisha Town · 13</button></div><div class="nav-label">Destination</div><button class="nav-item" data-target="c3"><span class="n">03</span><span class="t">Villages Worth Visiting</span><span class="p">P16–19</span></button><div class="subs"><button class="sub" data-page="p18">Dutou Village · 16</button><button class="sub" data-page="p20">Zhuang Folk Songs · 18</button><button class="sub" data-page="p21">Guili Opera · 19</button></div><button class="nav-item" data-target="c4"><span class="n">04</span><span class="t">People Interview</span><span class="p">P20–24</span></button><div class="subs"><button class="sub" data-page="p22">Curator's Recommendations · 20</button><button class="sub" data-page="p23">Owen and His School · 21</button></div><div class="nav-label">Explore</div><button class="nav-item" data-target="c5"><span class="n">05</span><span class="t">Leisure Travel</span><span class="p">P25–39</span></button><div class="subs"><button class="sub" data-page="p27">Longsheng · 25</button><button class="sub" data-page="p28">Impression Sanjie Liu · 26</button><button class="sub" data-page="p30">Raft Price List · 28</button><button class="sub" data-page="p31">Dragon Lantern Parade · 29</button><button class="sub" data-page="p34">Yanbang Outdoor Camp · 32</button><button class="sub" data-page="p36">Via Ferrata &amp; Caves · 34</button><button class="sub" data-page="p38">Outdoor Shops · 36</button><button class="sub" data-page="p40">Charter Price List · 38</button></div><div class="nav-label">Stay &amp; Dine</div><button class="nav-item" data-target="c6"><span class="n">06</span><span class="t">Travel Life</span><span class="p">P40–73</span></button><div class="subs"><button class="sub" data-page="p42">Hotels · 40</button><button class="sub" data-page="p64">Hotel Price List · 62</button><button class="sub" data-page="p66">Dining · 64</button><button class="sub" data-page="p71">Cafés · 69</button><button class="sub" data-page="p74">Restaurants · 72</button></div><div class="nav-label">Practical</div><button class="nav-item" data-target="c7"><span class="n">07</span><span class="t">Events &amp; Activities</span><span class="p">P74–76</span></button><div class="subs"><button class="sub" data-page="p76">Culture Expo · 74</button><button class="sub" data-page="p77">Payment · 75</button><button class="sub" data-page="p78">Interactive Voting · 76</button></div><button class="nav-item" data-target="c8"><span class="n">08</span><span class="t">Travel Tips</span><span class="p">P77–82</span></button><div class="subs"><button class="sub" data-page="p79">Transport · 77</button><button class="sub" data-page="p80">Visa · 78</button><button class="sub" data-page="p82">Eco &amp; Safety · 80</button><button class="sub" data-page="p84">Tips for Foreign Visitors · 82</button></div><button class="nav-item" data-target="c9"><span class="n">09</span><span class="t">Map Guide</span><span class="p">P83–86</span></button><div class="subs"><button class="sub" data-page="p85">Two-Rivers Map · 83</button><button class="sub" data-page="p86">Li River Routes · 84</button></div></nav>
+    <nav class="nav" id="nav"><div class="nav-label">Start</div><button class="nav-item" data-target="c1"><span class="n">1</span><span class="t">Cover &amp; Contents</span><span class="p">P1–4</span></button><div class="subs"><button class="sub" data-page="p03">Welcome Message · 01</button><button class="sub" data-page="p05">Contents · 03</button></div><button class="nav-item" data-target="c2"><span class="n">2</span><span class="t">Overview</span><span class="p">P5–15</span></button><div class="subs"><button class="sub" data-page="p07">Guilin Map · 05</button><button class="sub" data-page="p09">Yangshuo · 07</button><button class="sub" data-page="p12">Jinbao Township · 10</button><button class="sub" data-page="p13">Gaotian Town · 11</button><button class="sub" data-page="p14">Putao Town · 12</button><button class="sub" data-page="p15">Baisha Town · 13</button></div><div class="nav-label">Destination</div><button class="nav-item" data-target="c3"><span class="n">3</span><span class="t">Villages Worth Visiting</span><span class="p">P16–19</span></button><div class="subs"><button class="sub" data-page="p18">Dutou Village · 16</button><button class="sub" data-page="p20">Zhuang Folk Songs · 18</button><button class="sub" data-page="p21">Guili Opera · 19</button></div><button class="nav-item" data-target="c4"><span class="n">4</span><span class="t">People Interview</span><span class="p">P20–24</span></button><div class="subs"><button class="sub" data-page="p22">Curator's Recommendations · 20</button><button class="sub" data-page="p23">Owen and His School · 21</button></div><div class="nav-label">Explore</div><button class="nav-item" data-target="c5"><span class="n">5</span><span class="t">Leisure Travel</span><span class="p">P25–39</span></button><div class="subs"><button class="sub" data-page="p27">Longsheng · 25</button><button class="sub" data-page="p28">Impression Sanjie Liu · 26</button><button class="sub" data-page="p30">Raft Price List · 28</button><button class="sub" data-page="p31">Dragon Lantern Parade · 29</button><button class="sub" data-page="p34">Yanbang Outdoor Camp · 32</button><button class="sub" data-page="p36">Via Ferrata &amp; Caves · 34</button><button class="sub" data-page="p38">Outdoor Shops · 36</button><button class="sub" data-page="p40">Charter Price List · 38</button></div><div class="nav-label">Stay &amp; Dine</div><button class="nav-item" data-target="c6"><span class="n">6</span><span class="t">Travel Life</span><span class="p">P40–73</span></button><div class="subs"><button class="sub" data-page="p42">Hotels · 40</button><button class="sub" data-page="p64">Hotel Price List · 62</button><button class="sub" data-page="p66">Dining · 64</button><button class="sub" data-page="p71">Cafés · 69</button><button class="sub" data-page="p74">Restaurants · 72</button></div><div class="nav-label">Practical</div><button class="nav-item" data-target="c7"><span class="n">7</span><span class="t">Events &amp; Activities</span><span class="p">P74–76</span></button><div class="subs"><button class="sub" data-page="p76">Culture Expo · 74</button><button class="sub" data-page="p77">Payment · 75</button><button class="sub" data-page="p78">Interactive Voting · 76</button></div><button class="nav-item" data-target="c8"><span class="n">8</span><span class="t">Travel Tips</span><span class="p">P77–82</span></button><div class="subs"><button class="sub" data-page="p79">Transport · 77</button><button class="sub" data-page="p80">Visa · 78</button><button class="sub" data-page="p82">Eco &amp; Safety · 80</button><button class="sub" data-page="p84">Tips for Foreign Visitors · 82</button></div><button class="nav-item" data-target="c9"><span class="n">9</span><span class="t">Map Guide</span><span class="p">P83–86</span></button><div class="subs"><button class="sub" data-page="p85">Two-Rivers Map · 83</button><button class="sub" data-page="p86">Li River Routes · 84</button></div></nav>
     <div class="side-foot">Scanned pages from the printed guide</div>
   </aside>
 
@@ -326,7 +302,7 @@
       <section class="chapter home visible" id="home">
         <div class="home-hero">
           <div class="txt">
-            <div class="kicker">CITYLIVING GUIDE · YANGSHUO 2026</div>
+            <div class="kicker">CityLiving Guide · Yangshuo 2026</div>
             <h2>Yangshuo 2026<br>Page Reader</h2>
             <p>All 88 pages exactly as printed. Pick a chapter on the left, or start from the contents below. Click any page to enlarge.</p>
             <div class="meta">9 chapters · 88 pages · unchanged</div>
@@ -334,12 +310,12 @@
           <img class="cover" src="pages/p01.jpg" alt="Guide cover" loading="lazy">
         </div>
         <div class="home-title"><h3>Contents</h3><span>9 chapters</span></div>
-        <div class="home-grid"><button class="home-card" data-nav="c1"><img src="thumbs/t-c1.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">01</span><h4>Cover &amp; Contents</h4><span class="pg">P1–4 · 6 pages</span></span></button><button class="home-card" data-nav="c2"><img src="thumbs/t-c2.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">02</span><h4>Overview</h4><span class="pg">P5–15 · 11 pages</span></span></button><button class="home-card" data-nav="c3"><img src="thumbs/t-c3.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">03</span><h4>Villages Worth Visiting</h4><span class="pg">P16–19 · 4 pages</span></span></button><button class="home-card" data-nav="c4"><img src="thumbs/t-c4.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">04</span><h4>People Interview</h4><span class="pg">P20–24 · 5 pages</span></span></button><button class="home-card" data-nav="c5"><img src="thumbs/t-c5.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">05</span><h4>Leisure Travel</h4><span class="pg">P25–39 · 15 pages</span></span></button><button class="home-card" data-nav="c6"><img src="thumbs/t-c6.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">06</span><h4>Travel Life</h4><span class="pg">P40–73 · 34 pages</span></span></button><button class="home-card" data-nav="c7"><img src="thumbs/t-c7.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">07</span><h4>Events &amp; Activities</h4><span class="pg">P74–76 · 3 pages</span></span></button><button class="home-card" data-nav="c8"><img src="thumbs/t-c8.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">08</span><h4>Travel Tips</h4><span class="pg">P77–82 · 6 pages</span></span></button><button class="home-card" data-nav="c9"><img src="thumbs/t-c9.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">09</span><h4>Map Guide</h4><span class="pg">P83–86 · 4 pages</span></span></button></div>
+        <div class="home-grid"><button class="home-card" data-nav="c1"><img src="thumbs/t-c1.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">1</span><h4>Cover &amp; Contents</h4><span class="pg">P1–4 · 6 pages</span></span></button><button class="home-card" data-nav="c2"><img src="thumbs/t-c2.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">2</span><h4>Overview</h4><span class="pg">P5–15 · 11 pages</span></span></button><button class="home-card" data-nav="c3"><img src="thumbs/t-c3.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">3</span><h4>Villages Worth Visiting</h4><span class="pg">P16–19 · 4 pages</span></span></button><button class="home-card" data-nav="c4"><img src="thumbs/t-c4.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">4</span><h4>People Interview</h4><span class="pg">P20–24 · 5 pages</span></span></button><button class="home-card" data-nav="c5"><img src="thumbs/t-c5.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">5</span><h4>Leisure Travel</h4><span class="pg">P25–39 · 15 pages</span></span></button><button class="home-card" data-nav="c6"><img src="thumbs/t-c6.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">6</span><h4>Travel Life</h4><span class="pg">P40–73 · 34 pages</span></span></button><button class="home-card" data-nav="c7"><img src="thumbs/t-c7.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">7</span><h4>Events &amp; Activities</h4><span class="pg">P74–76 · 3 pages</span></span></button><button class="home-card" data-nav="c8"><img src="thumbs/t-c8.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">8</span><h4>Travel Tips</h4><span class="pg">P77–82 · 6 pages</span></span></button><button class="home-card" data-nav="c9"><img src="thumbs/t-c9.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">9</span><h4>Map Guide</h4><span class="pg">P83–86 · 4 pages</span></span></button></div>
       </section>
 
 <section class="chapter" id="c1">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">01</span><span class="chap-pages">P1–4</span></div>
+    <div class="row"><span class="chap-no">1</span><span class="chap-pages">P1–4</span></div>
     <h2>Cover &amp; Contents</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -352,13 +328,13 @@
 <figure class="page" id="p06"><div class="page-img"><img src="pages/p06.jpg" loading="lazy" alt="P04" width="1271" height="1920"></div><figcaption>P04</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="home">← Previous</button><span class="mid">01 / 09</span>
+    <button data-nav="home">← Previous</button><span class="mid">1 / 9</span>
     <button data-nav="c2">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c2">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">02</span><span class="chap-pages">P5–15</span></div>
+    <div class="row"><span class="chap-no">2</span><span class="chap-pages">P5–15</span></div>
     <h2>Overview</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -376,13 +352,13 @@
 <figure class="page" id="p17"><div class="page-img"><img src="pages/p17.jpg" loading="lazy" alt="P15" width="1273" height="1920"></div><figcaption>P15</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c1">← Previous</button><span class="mid">02 / 09</span>
+    <button data-nav="c1">← Previous</button><span class="mid">2 / 9</span>
     <button data-nav="c3">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c3">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">03</span><span class="chap-pages">P16–19</span></div>
+    <div class="row"><span class="chap-no">3</span><span class="chap-pages">P16–19</span></div>
     <h2>Villages Worth Visiting</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -393,13 +369,13 @@
 <figure class="page" id="p21"><div class="page-img"><img src="pages/p21.jpg" loading="lazy" alt="P19" width="1273" height="1920"></div><figcaption>P19</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c2">← Previous</button><span class="mid">03 / 09</span>
+    <button data-nav="c2">← Previous</button><span class="mid">3 / 9</span>
     <button data-nav="c4">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c4">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">04</span><span class="chap-pages">P20–24</span></div>
+    <div class="row"><span class="chap-no">4</span><span class="chap-pages">P20–24</span></div>
     <h2>People Interview</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -411,13 +387,13 @@
 <figure class="page" id="p26"><div class="page-img"><img src="pages/p26.jpg" loading="lazy" alt="P24" width="1271" height="1920"></div><figcaption>P24</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c3">← Previous</button><span class="mid">04 / 09</span>
+    <button data-nav="c3">← Previous</button><span class="mid">4 / 9</span>
     <button data-nav="c5">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c5">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">05</span><span class="chap-pages">P25–39</span></div>
+    <div class="row"><span class="chap-no">5</span><span class="chap-pages">P25–39</span></div>
     <h2>Leisure Travel</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -439,13 +415,13 @@
 <figure class="page" id="p41"><div class="page-img"><img src="pages/p41.jpg" loading="lazy" alt="P39" width="1273" height="1920"></div><figcaption>P39</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c4">← Previous</button><span class="mid">05 / 09</span>
+    <button data-nav="c4">← Previous</button><span class="mid">5 / 9</span>
     <button data-nav="c6">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c6">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">06</span><span class="chap-pages">P40–73</span></div>
+    <div class="row"><span class="chap-no">6</span><span class="chap-pages">P40–73</span></div>
     <h2>Travel Life</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -486,13 +462,13 @@
 <figure class="page" id="p75"><div class="page-img"><img src="pages/p75.jpg" loading="lazy" alt="P73" width="1273" height="1920"></div><figcaption>P73</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c5">← Previous</button><span class="mid">06 / 09</span>
+    <button data-nav="c5">← Previous</button><span class="mid">6 / 9</span>
     <button data-nav="c7">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c7">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">07</span><span class="chap-pages">P74–76</span></div>
+    <div class="row"><span class="chap-no">7</span><span class="chap-pages">P74–76</span></div>
     <h2>Events &amp; Activities</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -502,13 +478,13 @@
 <figure class="page" id="p78"><div class="page-img"><img src="pages/p78.jpg" loading="lazy" alt="P76" width="1271" height="1920"></div><figcaption>P76</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c6">← Previous</button><span class="mid">07 / 09</span>
+    <button data-nav="c6">← Previous</button><span class="mid">7 / 9</span>
     <button data-nav="c8">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c8">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">08</span><span class="chap-pages">P77–82</span></div>
+    <div class="row"><span class="chap-no">8</span><span class="chap-pages">P77–82</span></div>
     <h2>Travel Tips</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
@@ -521,17 +497,17 @@
 <figure class="page" id="p84"><div class="page-img"><img src="pages/p84.jpg" loading="lazy" alt="P82" width="1271" height="1920"></div><figcaption>P82</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c7">← Previous</button><span class="mid">08 / 09</span>
+    <button data-nav="c7">← Previous</button><span class="mid">8 / 9</span>
     <button data-nav="c9">Next →</button>
   </div>
 </section>
 <section class="chapter" id="c9">
   <header class="chap-head">
-    <div class="row"><span class="chap-no">09</span><span class="chap-pages">P83–86</span></div>
+    <div class="row"><span class="chap-no">9</span><span class="chap-pages">P83–86</span></div>
     <h2>Map Guide</h2>
     <div class="en">Original pages · unchanged</div>
   </header>
-  <div class="map-tip"><span aria-hidden="true">🗺️</span><span><strong>High-resolution maps.</strong> Click either map to open the full-screen HD viewer. Scroll or pinch to zoom, drag to pan, and double-click for close-up detail.</span></div>
+  <div class="map-tip"><span><strong>High-resolution maps.</strong> Click either map to open the full-screen HD viewer. Scroll or pinch to zoom, drag to pan, and double-click for close-up detail.</span></div>
   <div class="pages">
 <figure class="page map-page" id="p85" data-map="pages/p85-hd.jpg" data-title="P83 · Yangshuo Two-Rivers Travel Map"><div class="page-img"><img src="pages/p85.jpg" srcset="pages/p85.jpg 1273w, pages/p85-hd.jpg 3819w" sizes="(max-width: 940px) 92vw, 880px" width="1273" height="1591" loading="lazy" alt="P83"><span class="map-badge">HD map · click to open</span></div><figcaption><span>P83</span><button class="map-btn" type="button">Open HD map viewer <span aria-hidden="true">↗</span></button></figcaption></figure>
 <figure class="page map-page" id="p86" data-map="pages/p86-hd.jpg" data-title="P84 · Li River Scenic Route Map"><div class="page-img"><img src="pages/p86.jpg" srcset="pages/p86.jpg 1273w, pages/p86-hd.jpg 3819w" sizes="(max-width: 940px) 92vw, 880px" width="1273" height="1018" loading="lazy" alt="P84"><span class="map-badge">HD map · click to open</span></div><figcaption><span>P84</span><button class="map-btn" type="button">Open HD map viewer <span aria-hidden="true">↗</span></button></figcaption></figure>
@@ -539,7 +515,7 @@
 <figure class="page" id="p88"><div class="page-img"><img src="pages/p88.jpg" loading="lazy" alt="P86" width="1271" height="1920"></div><figcaption>P86</figcaption></figure>
   </div>
   <div class="chap-foot">
-    <button data-nav="c8">← Previous</button><span class="mid">09 / 09</span>
+    <button data-nav="c8">← Previous</button><span class="mid">9 / 9</span>
     <button data-nav="home">Next →</button>
   </div>
 </section>
